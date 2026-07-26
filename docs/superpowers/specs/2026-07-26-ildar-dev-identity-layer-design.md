@@ -1,7 +1,12 @@
 # ildar.dev as identity layer — design
 
 **Date:** 2026-07-26
-**Status:** Approved
+**Status:** Implemented 2026-07-26. Deviation from §1: redirects are served by
+a Cloudflare Worker (`ildar-dev-redirects`, routed on `ildar.dev/*` and
+`www.ildar.dev/*`) instead of native Redirect Rules — the MCP OAuth token
+lacked the rulesets write scope. Behavior is identical to the rules table
+below; swap to native rules later if desired (needs a token with
+Zone → Single Redirect: Edit).
 **Decision:** ildarakhmetov.com stays the canonical site. ildar.dev becomes the
 identity layer: short spoken/printed URL, vanity short links, and email — all
 implemented in the Cloudflare zone for ildar.dev (already in the account, same

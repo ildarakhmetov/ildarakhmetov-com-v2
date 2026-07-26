@@ -130,6 +130,23 @@ Pushes to `main` trigger `.github/workflows/deploy.yml`, which:
 
 The `CNAME` file at the repo root sets the custom domain.
 
+## ildar.dev (identity domain)
+
+`ildar.dev` is a redirect/email layer, not a site — ildarakhmetov.com stays
+canonical. Everything lives in the Cloudflare zone for ildar.dev (set up
+2026-07):
+
+- **Redirects:** a Cloudflare Worker (`ildar-dev-redirects`, routed on
+  `ildar.dev/*` and `www.ildar.dev/*`) serves short links (`/yt` → YouTube,
+  `/gh` → GitHub, `/li` → LinkedIn, `/tips` → 256tips.dev) and 301s every
+  other path to the same path on ildarakhmetov.com. A Worker is used instead
+  of native Redirect Rules only because the MCP OAuth token lacked the
+  rulesets scope; edit the Worker to add short links.
+- **Email:** Cloudflare Email Routing forwards `hi@ildar.dev` → Gmail.
+  SPF includes `_spf.google.com` (for Gmail send-as); DMARC is `p=none`.
+
+Design doc: `docs/superpowers/specs/2026-07-26-ildar-dev-identity-layer-design.md`.
+
 ## Lume Configuration (`_config.ts`)
 
 Key behaviors configured here:
