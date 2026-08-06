@@ -179,12 +179,22 @@ og_image_alt: Ildar Akhmetov — Educator, Builder, Leader
     <!-- Teaching -->
     <div class="border-4 border-black shadow-neo bg-white p-8 rounded-none flex flex-col text-center">
       <h3 class="text-2xl font-black mb-4">Teaching</h3>
-      {{ set lastSemester = teaching.universities[0].semesters[0] }}
+      {{ set upcomingSemesters = teaching.universities[0].semesters.slice(0, 2).reverse() }}
       <div class="flex-1 mb-4">
-        <p class="text-xs font-bold uppercase tracking-widest opacity-60 mb-2">Upcoming · {{ lastSemester.term }}</p>
-        {{ for course of lastSemester.courses }}
-        <p class="font-bold leading-tight">{{ course.code }}</p>
-        <p class="text-sm opacity-75 mb-3">{{ course.name }}</p>
+        {{ for semester of upcomingSemesters }}
+        <div class="mb-4">
+          <p class="text-xs font-bold uppercase tracking-widest opacity-60 mb-2">Upcoming · {{ semester.term }}</p>
+          {{ for course of semester.courses }}
+          <p class="font-bold leading-tight">{{ course.code }}</p>
+          <p class="text-sm opacity-75 mb-3">
+            {{- if course.url }}
+            <a href="{{ course.url }}" class="underline decoration-2 underline-offset-2 hover:bg-neo-yellow">{{ course.name }}</a>
+            {{- else }}
+            {{ course.name }}
+            {{- /if }}
+          </p>
+          {{ /for }}
+        </div>
         {{ /for }}
         <p class="text-sm opacity-75">University of Alberta</p>
       </div>
