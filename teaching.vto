@@ -21,7 +21,12 @@ metas:
           <ul class="space-y-2">
             {{ for course of semester.courses }}
               <li class="hover:bg-paper px-3 py-2 transition-colors">
-                <span class="font-bold">{{ course.code }}:</span> {{ course.name }}
+                <span class="font-bold">{{ course.code }}:</span>
+                {{- if course.url }}
+                <a href="{{ course.url }}" class="underline decoration-2 underline-offset-2 hover:bg-neo-yellow">{{ course.name }}</a>
+                {{- else }}
+                {{ course.name }}
+                {{- /if }}
               </li>
             {{ /for }}
           </ul>

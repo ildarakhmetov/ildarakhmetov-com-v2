@@ -2,6 +2,14 @@ universities:
   - name: University of Alberta
     color: neo-yellow
     semesters:
+      - term: Winter 2027
+        courses:
+          - code: CMPUT 393
+            name: Scalable Data-Intensive Analytics
+            url: https://cmput393.dev
+          - code: INT D 491
+            name: Data Science Capstone
+
       - term: Fall 2026
         courses:
           - code: CMPUT 191
