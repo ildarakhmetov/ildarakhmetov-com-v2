@@ -218,4 +218,6 @@ confirm `deno fmt --check`, `deno lint`, `deno task test` and
 `.github/workflows/update-dependencies.yml` runs the same steps weekly and
 opens a PR. GitHub disables scheduled workflows after 60 days without a
 commit; re-enable with `gh workflow enable "Update Dependencies"`.
+The workflow can only open its PR if the repo setting "Allow GitHub Actions
+to create and approve pull requests" (Settings → Actions → General) is on.
 Dependabot (`.github/dependabot.yml`) covers GitHub Actions versions.
