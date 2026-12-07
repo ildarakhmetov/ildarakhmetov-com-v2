@@ -145,8 +145,6 @@ canonical. Everything lives in the Cloudflare zone for ildar.dev (set up
 - **Email:** Cloudflare Email Routing forwards `hi@ildar.dev` → Gmail.
   SPF includes `_spf.google.com` (for Gmail send-as); DMARC is `p=none`.
 
-Design doc: `docs/superpowers/specs/2026-07-26-ildar-dev-identity-layer-design.md`.
-
 ## Lume Configuration (`_config.ts`)
 
 Key behaviors configured here:
