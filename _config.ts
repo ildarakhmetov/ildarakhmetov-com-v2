@@ -83,7 +83,8 @@ site.copy("assets");
 // Copy CNAME file for GitHub Pages custom domain
 site.copy("CNAME");
 
-site.ignore("CLAUDE.md", "LICENSE.md", "README.md");
+// Repo-only files: project docs and internal design docs under docs/.
+site.ignore("CLAUDE.md", "LICENSE.md", "README.md", "docs");
 
 // Append site name to page titles for SEO (in meta tags only, not display)
 // and stamp blog posts with a reading-time estimate for index pages to read.
