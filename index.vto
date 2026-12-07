@@ -19,7 +19,7 @@ og_image_alt: Ildar Akhmetov — Educator, Builder, Leader
           Educator <span class="text-riso-red font-bold mx-1">·</span> Builder <span class="text-riso-red font-bold mx-1">·</span> Leader
         </p>
         <p class="mt-4 text-base md:text-lg opacity-75 max-w-[62ch] leading-relaxed">
-          Based in Edmonton, Canada. I teach CS at the University of Alberta and do research at Northeastern University. I'm also the maker behind <strong class="font-bold opacity-100"><a href="https://mynextproject.dev" target="_blank" class="hover:text-riso-red transition-colors">MyNextProject.dev</a></strong>. When not at a keyboard, usually out for a long run.
+          Based in Edmonton, Canada. I teach CS at the University of Alberta and do research at Northeastern University. I also mentor startup founders at New Ventures BC and Mosaic Accelerator. When not at a keyboard, usually out for a long run.
         </p>
       </div>
       <div class="flex-shrink-0 mx-auto md:mx-0 mb-6 md:mb-0">
@@ -179,7 +179,7 @@ og_image_alt: Ildar Akhmetov — Educator, Builder, Leader
     <!-- Teaching -->
     <div class="border-4 border-black shadow-neo bg-white p-8 rounded-none flex flex-col text-center">
       <h3 class="text-2xl font-black mb-4">Teaching</h3>
-      {{ set upcomingSemesters = teaching.universities[0].semesters.slice(0, 2).reverse() }}
+      {{ set upcomingSemesters = teaching.universities[0].semesters.slice(0, 1) }}
       <div class="flex-1 mb-4">
         {{ for semester of upcomingSemesters }}
         <div class="mb-4">
@@ -211,7 +211,7 @@ og_image_alt: Ildar Akhmetov — Educator, Builder, Leader
           <h4 class="text-xl font-bold mb-1"><a href="https://www.ualberta.ca/" target="_blank" class="hover:underline font-bold">University of Alberta</a></h4>
           <p class="font-bold text-sm uppercase tracking-wide opacity-75 mb-3">Lecturer</p>
           <p class="text-sm leading-relaxed">
-            Teaching in the Department of Computing Science. First up: CMPUT 191, Introduction to Data Science, in Fall 2026.
+            Teaching in the Department of Computing Science. In Winter 2027: CMPUT 393, Scalable Data-Intensive Analytics, and INT D 491, Data Science Capstone.
           </p>
         </div>
         <div class="md:grid md:grid-rows-subgrid md:row-span-3">
@@ -224,10 +224,10 @@ og_image_alt: Ildar Akhmetov — Educator, Builder, Leader
       </div>
       <div class="grid md:grid-cols-2 md:grid-rows-[auto_auto_1fr] gap-8 md:gap-y-0">
         <div class="md:grid md:grid-rows-subgrid md:row-span-3">
-          <h4 class="text-xl font-bold mb-1"><a href="https://mynextproject.dev" target="_blank" class="hover:underline font-bold">MyNextProject.dev</a></h4>
-          <p class="font-bold text-sm uppercase tracking-wide opacity-75 mb-3">Founder & Builder</p>
+          <h4 class="text-xl font-bold mb-1"><a href="https://newventuresbc.com/" target="_blank" class="hover:underline font-bold">New Ventures BC</a> <span class="text-riso-red">·</span> <a href="https://mosaicaccelerator.com/" target="_blank" class="hover:underline font-bold">Mosaic Accelerator</a></h4>
+          <p class="font-bold text-sm uppercase tracking-wide opacity-75 mb-3">Mentor</p>
           <p class="text-sm leading-relaxed">
-            My solo project to fix the "no experience, no job" loop. I'm building a platform that gives students realistic, resume-ready projects with AI teammates.
+            I work 1:1 with startup founders on what AI can realistically automate in their business, whether to buy or build, and when a quick build is enough. I also help them connect with academia: student project teams, research collaborations, and funding for both.
           </p>
         </div>
         <div class="md:grid md:grid-rows-subgrid md:row-span-3">
