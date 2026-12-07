@@ -35,8 +35,13 @@ jobs:
       - name: Upgrade Lume
         id: check
         run: |
+          # Compare the pinned URLs rather than the whole file: the upgrade
+          # command reformats deno.json even when there is nothing to bump.
+          pins() { grep -oE 'cdn\.jsdelivr\.net/gh/[^"]+' deno.json | sort; }
+          before=$(pins)
           deno run -P=lume --frozen=false lume/cli.ts upgrade
-          if git diff --quiet -- deno.json; then
+          if [ "$(pins)" = "$before" ]; then
+            echo "Already up to date."
             echo "has_updates=false" >> "$GITHUB_OUTPUT"
           else
             echo "has_updates=true" >> "$GITHUB_OUTPUT"
