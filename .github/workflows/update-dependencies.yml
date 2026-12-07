@@ -6,74 +6,142 @@ on:
     - cron: '0 9 * * 1'
   workflow_dispatch: # Allow manual trigger
 
-permissions:
-  contents: write
-  pull-requests: write
+# No default permissions: each job declares what it needs.
+permissions: {}
 
 jobs:
-  update:
+  # Runs freshly downloaded, not-yet-locked code (the new Lume and its
+  # dependencies), so it gets a read-only token and no stored credentials.
+  # Its only output is the two changed files, passed on as an artifact.
+  upgrade:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      has_updates: ${{ steps.check.outputs.has_updates }}
+      version: ${{ steps.check.outputs.version }}
     steps:
       - name: Clone repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup Deno environment
         uses: denoland/setup-deno@v2
 
-      - name: Check for outdated dependencies
+      # Lume, Lume CMS and ssx are jsDelivr URL imports, which `deno outdated`
+      # and `deno update` do not track. Lume's own upgrade command rewrites
+      # those pins in deno.json.
+      - name: Upgrade Lume
         id: check
         run: |
-          echo "Checking for outdated dependencies..."
-          deno outdated || true
-          
-          # Check if there are updates available
-          if deno outdated 2>&1 | grep -q "No outdated dependencies"; then
-            echo "has_updates=false" >> $GITHUB_OUTPUT
+          deno run -P=lume --frozen=false lume/cli.ts upgrade
+          if git diff --quiet -- deno.json; then
+            echo "has_updates=false" >> "$GITHUB_OUTPUT"
           else
-            echo "has_updates=true" >> $GITHUB_OUTPUT
+            echo "has_updates=true" >> "$GITHUB_OUTPUT"
+            version=$(grep -oP 'lumeland/lume@\K[0-9.]+(?=/")' deno.json | head -n 1)
+            echo "version=$version" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Update dependencies
+      # The lockfile is frozen, so it has to be refreshed explicitly, using
+      # every entrypoint CI uses: the build, the tests and the lint plugin.
+      #
+      # Pass 1 keeps the existing lockfile, so anything already pinned is
+      # still hash-checked as it is downloaded, before any of it runs.
+      # Pass 2 rebuilds the lockfile from scratch to drop stale entries, then
+      # confirms that no dependency present in both files changed its hash.
+      - name: Regenerate lockfile
         if: steps.check.outputs.has_updates == 'true'
         run: |
-          echo "Updating dependencies to latest semver-compatible versions..."
-          deno update
+          refresh() {
+            deno run -P=lume --frozen=false lume/cli.ts
+            deno test --frozen=false --allow-read --allow-env --allow-net
+            deno cache --frozen=false "$(grep -oP 'https://[^"]+/lint\.ts' deno.json)"
+          }
+          git show HEAD:deno.lock > "$RUNNER_TEMP/deno.lock.before"
+          refresh
+          rm deno.lock
+          refresh
+          python3 .github/compare-lockfiles.py "$RUNNER_TEMP/deno.lock.before" deno.lock
 
-      - name: Run tests
-        if: steps.check.outputs.has_updates == 'true'
-        run: deno task test
-
-      - name: Test build
+      - name: Verify against the frozen lockfile
         if: steps.check.outputs.has_updates == 'true'
         run: |
-          echo "Testing if site builds successfully..."
+          deno fmt --check
+          deno lint
+          deno task test
           deno task build
 
-      - name: Create Pull Request
+      - name: Upload updated dependency files
         if: steps.check.outputs.has_updates == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: dependency-files
+          path: |
+            deno.json
+            deno.lock
+          if-no-files-found: error
+
+  # Holds the write token and runs no Deno code: it only copies the two
+  # files from the artifact into a pull request.
+  pull-request:
+    needs: upgrade
+    if: needs.upgrade.outputs.has_updates == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@v7
+
+      # The artifact comes from the job that ran unlocked code, so treat it
+      # as untrusted: unpack it outside the checkout and copy across only the
+      # two expected files, and only if they are regular files.
+      - name: Download updated dependency files
+        uses: actions/download-artifact@v8
+        with:
+          name: dependency-files
+          path: ${{ runner.temp }}/deps
+
+      # Repeat the hash comparison here, with this job's clean checkout of the
+      # script and of the current lockfile. The run in the upgrade job is only
+      # an early failure; this is the one that cannot be tampered with.
+      - name: Check lockfile integrity
+        run: python3 -I .github/compare-lockfiles.py deno.lock "$RUNNER_TEMP/deps/deno.lock"
+
+      - name: Copy dependency files into the checkout
+        run: |
+          for f in deno.json deno.lock; do
+            src="$RUNNER_TEMP/deps/$f"
+            if [ ! -f "$src" ] || [ -L "$src" ]; then
+              echo "::error::$f is missing from the artifact or is not a regular file"
+              exit 1
+            fi
+            cp -- "$src" "$f"
+          done
+
+      - name: Create Pull Request
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "chore(deps): update Deno dependencies"
-          title: "chore(deps): Update Deno dependencies"
+          commit-message: "chore(deps): bump Lume to ${{ needs.upgrade.outputs.version }}"
+          title: "chore(deps): Bump Lume to ${{ needs.upgrade.outputs.version }}"
           body: |
-            ## Automated Dependency Update
+            Bumps Lume to ${{ needs.upgrade.outputs.version }} via `lume upgrade`, along with the
+            Lume CMS and ssx pins it manages, and regenerates `deno.lock`.
 
-            This PR updates Deno dependencies to their latest semver-compatible versions.
+            Format check, lint, tests and build passed in the workflow run
+            against the new frozen lockfile. Pull requests opened with
+            `GITHUB_TOKEN` do not trigger the CI workflow, so that run is the
+            check for this PR.
 
-            ### Changes
-            - Updated dependencies using `deno update`
-            - Tests passed ✅
-            - Build passed ✅
-
-            ### Next Steps
-            - Review the changes in `deno.json`
-            - Check the build output
-            - Merge if everything looks good
-
-            ---
-            *Generated by [update-dependencies.yml](.github/workflows/update-dependencies.yml)*
-          branch: deps/update-deno-dependencies
+            Changelog: https://github.com/lumeland/lume/blob/main/CHANGELOG.md
+          add-paths: |
+            deno.json
+            deno.lock
+          branch: deps/update-lume
           delete-branch: true
           labels: |
             dependencies

@@ -1,8 +1,8 @@
 {
   "imports": {
-    "lume/": "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/",
-    "lume/jsx-runtime": "https://cdn.jsdelivr.net/gh/oscarotero/ssx@0.1.14/jsx-runtime.ts",
-    "lume/cms/": "https://cdn.jsdelivr.net/gh/lumeland/cms@0.14.9/"
+    "lume/": "https://cdn.jsdelivr.net/gh/lumeland/lume@3.3.3/",
+    "lume/jsx-runtime": "https://cdn.jsdelivr.net/gh/oscarotero/ssx@0.1.16/jsx-runtime.ts",
+    "lume/cms/": "https://cdn.jsdelivr.net/gh/lumeland/cms@0.15.9/"
   },
   "permissions": {
     "lume": {
@@ -51,6 +51,10 @@
     "og": {
       "description": "Render Open Graph social-share cards from _og/*.html into assets/img/og/",
       "command": "google-chrome --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,720 --screenshot=_og/home.png \"file://$(pwd)/_og/home.html\" && magick _og/home.png -crop 1200x630+0+0 +repage -strip -quality 88 -sampling-factor 4:2:0 -interlace JPEG assets/img/og/home.jpg && echo 'Rendered: assets/img/og/home.jpg'"
+    },
+    "new": {
+      "description": "Create new content or code using artifacts",
+      "command": "deno task lume new"
     }
   },
   "compilerOptions": {
@@ -67,7 +71,7 @@
   "lint": {
     "include": ["_config.ts", "_lib/"],
     "plugins": [
-      "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/lint.ts"
+      "https://cdn.jsdelivr.net/gh/lumeland/lume@3.3.3/lint.ts"
     ],
     "rules": {
       "exclude": [
@@ -81,5 +85,11 @@
   "lock": {
     "path": "./deno.lock",
     "frozen": true
+  },
+  "allowScripts": {
+    "deny": [
+      "npm:sharp",
+      "npm:@parcel/watcher"
+    ]
   }
 }
