@@ -18,6 +18,31 @@ topics:
 
 entries:
   - year: 2026
+    title: "Going Analog: Re-Humanizing In-Person Teaching (facilitator)"
+    venue: Centre for Teaching and Learning, University of Alberta
+    location: Edmonton, AB
+    type: workshop
+
+  - year: 2026
+    title: "CMPUT 191: Introduction to Data Science (open classroom)"
+    venue: Green + Gold Teaching Showcase, University of Alberta
+    location: Edmonton, AB
+    type: showcase
+    url: https://www.ualberta.ca/en/centre-for-teaching-and-learning/events/gg-teaching-showcase.html
+
+  - year: 2026
+    title: "The Skills AI Can't Replace"
+    venue: Northeastern Global Study Expo Africa
+    location: Nairobi, Kenya
+    type: keynote
+
+  - year: 2026
+    title: "Where AI Is Taking Kenya (panelist)"
+    venue: Claude Community Nairobi Meetup
+    location: Nairobi, Kenya
+    type: panel
+
+  - year: 2026
     title: "A Visionary in Vancouver: Thoughts on Computing (Not Computer!) Science With Ildar Akhmetov"
     venue: TOEFL Talks
     location: Remote
