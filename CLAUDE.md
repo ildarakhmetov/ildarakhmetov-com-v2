@@ -9,7 +9,7 @@ Personal portfolio website for Ildar Akhmetov — educator, builder, and technol
 ## Tech Stack
 
 - **Runtime:** Deno
-- **Static Site Generator:** Lume 3.1.4
+- **Static Site Generator:** Lume 3.3.3
 - **Templating:** Vento (`.vto` files)
 - **Styling:** Tailwind CSS + `@tailwindcss/typography`
 - **Testing:** Deno's native test runner
@@ -194,9 +194,28 @@ Other pages currently get the default fallback description and no image; to give
 
 ## Dependency Management
 
-Dependencies are locked in `deno.lock`. The `.github/workflows/update-dependencies.yml` workflow runs weekly to create automated PRs for updates.
+Lume, Lume CMS and ssx are pinned as jsDelivr URLs in `deno.json` (the Lume
+version appears twice: `imports` and `lint.plugins`). `deno outdated` and
+`deno update` do not track URL imports, so use Lume's upgrade command.
 
-To update manually:
+`deno.lock` is frozen, so it has to be regenerated explicitly after a bump:
+
 ```bash
-deno cache --reload _config.ts
+cp deno.lock /tmp/deno.lock.before
+deno run -P=lume --frozen=false lume/cli.ts upgrade   # rewrite the pins
+rm deno.lock
+deno run -P=lume --frozen=false lume/cli.ts           # build
+deno test --frozen=false --allow-read --allow-env --allow-net
+deno cache --frozen=false <lint.ts URL from deno.json>
+python3 .github/compare-lockfiles.py /tmp/deno.lock.before deno.lock
 ```
+
+Deleting the lockfile drops stale entries; the last command checks that no
+dependency present in both the old and new lockfile changed its hash. Then
+confirm `deno fmt --check`, `deno lint`, `deno task test` and
+`deno task build` all pass against the frozen lockfile.
+
+`.github/workflows/update-dependencies.yml` runs the same steps weekly and
+opens a PR. GitHub disables scheduled workflows after 60 days without a
+commit; re-enable with `gh workflow enable "Update Dependencies"`.
+Dependabot (`.github/dependabot.yml`) covers GitHub Actions versions.
