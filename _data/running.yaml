@@ -7,7 +7,6 @@ marathons:
 half_marathons:
   - name: Regina Half-Marathon
     year: 2026
-    status: training
   - name: Bogota Half-Marathon
     year: 2025
   - name: Victoria Half-Marathon
