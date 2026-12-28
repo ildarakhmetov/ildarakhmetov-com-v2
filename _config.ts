@@ -76,7 +76,12 @@ site.filter(
   },
 );
 
-// Add the CSS file to be processed
+// Keep cached CSS in sync with the HTML on each Pages deployment.
+const revision = Deno.env.get("GITHUB_SHA")?.slice(0, 12);
+site.data(
+  "stylesheetUrl",
+  revision ? `/styles.css?v=${revision}` : "/styles.css",
+);
 site.add("styles.css");
 site.copy("assets");
 
