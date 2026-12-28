@@ -21,7 +21,6 @@ Built with [Deno](https://deno.com/) and [Lume](https://lume.land/) static site 
 - The three most recent articles from [256 Tips for Junior Devs](https://256tips.dev/)
 - 📝 Blog with markdown posts
 - 📚 Publications page (parsed from BibTeX)
-- 💻 Programming projects showcase
 - 🏃 Running log
 - 🌍 Travel log
 - 👨‍🏫 Teaching materials
