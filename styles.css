@@ -230,6 +230,13 @@ a:hover, a[aria-current] { color: var(--color-accent); }
 .more h2 { font-size: clamp(34px, 3.2vw, 46px); line-height: 1.13; }
 .more p { color: #2e3748; text-wrap: pretty; }
 .more p a { color: var(--color-ink); }
+.more .problem {
+  font: 600 clamp(21px, 1.75vw, 26px)/1.28 var(--font-display);
+  letter-spacing: -.02em;
+  color: var(--color-ink);
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
 
 @media (max-width: 1040px) {
   .primary { gap: 20px; font-size: 15px; }
@@ -346,7 +353,7 @@ a:hover, a[aria-current] { color: var(--color-accent); }
   gap: 6%;
   align-items: start;
 }
-.series + .series, .directory article + .series, .school .series {
+.series + .series, .directory article + .series, .school + .series, .school .series {
   border-top: 1px solid var(--color-line);
   margin-top: clamp(32px, 3.5vw, 54px);
   padding-top: clamp(32px, 3.5vw, 54px);

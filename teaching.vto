@@ -8,10 +8,11 @@ metas:
 <header class="banner mint">
   <div class="wrap">
     <h1>{{ title }}</h1>
-    <nav aria-label="Universities">
+    <nav aria-label="Teaching sections">
       {{ for university of teaching.universities }}
         <a href="#{{ university.name.toLowerCase().replaceAll(' ', '-') }}">{{ university.name }} ↓</a>
       {{ /for }}
+      <a href="#community">Community ↓</a>
     </nav>
   </div>
 </header>
@@ -38,4 +39,8 @@ metas:
       {{ /for }}
     </section>
   {{ /for }}
+  <section class="series" id="community">
+    <h2 class="series-label">Community</h2>
+    <p>I’m vice president of the <a class="underline underline-offset-4" href="https://wcces.ca/">Western Canadian Computing Education Society</a>.</p>
+  </section>
 </div>
