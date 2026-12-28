@@ -24,56 +24,46 @@ body {
   background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='1' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.05 0 0 0 0 0.05 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .bento-reveal > * {
-    opacity: 0;
-    animation: bento-reveal 620ms cubic-bezier(.2, .7, .3, 1) forwards;
-  }
-  .bento-reveal > *:nth-child(1) { animation-delay: 40ms; }
-  .bento-reveal > *:nth-child(2) { animation-delay: 110ms; }
-  .bento-reveal > *:nth-child(3) { animation-delay: 180ms; }
-  .bento-reveal > *:nth-child(4) { animation-delay: 250ms; }
-  .bento-reveal > *:nth-child(5) { animation-delay: 320ms; }
-  .bento-reveal > *:nth-child(6) { animation-delay: 390ms; }
-  .bento-reveal > *:nth-child(7) { animation-delay: 460ms; }
-  .bento-reveal > *:nth-child(8) { animation-delay: 530ms; }
-  .bento-reveal > *:nth-child(9) { animation-delay: 600ms; }
+.home-links {
+  border-block: 3px solid var(--color-ink);
 }
-
-@keyframes bento-reveal {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
+.home-links a {
+  display: grid;
+  grid-template-columns: 14rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.375rem;
+  line-height: 1.35;
+}
+.home-links a + a { border-top: 1px solid rgb(13 13 13 / 50%); }
+.home-links a:is(:hover, :focus-visible) { background: var(--color-neo-yellow); }
+.home-links strong {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 900;
+  line-height: 1.15;
+  font-variation-settings: "SOFT" 70, "opsz" 144;
+}
+.home-links a::after {
+  content: "→" / "";
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+@media (width < 48rem) {
+  .home-links a {
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 0.75rem;
+    padding: 0.9375rem 0.125rem;
+    font-size: 1rem;
+  }
+  .home-links strong { font-size: 1.4375rem; }
+  .home-links a::after { grid-area: 1 / 2 / 3 / 3; }
 }
 
 /* ===================================================================
    Traveling page — stamps, world map, "called home" cards
    =================================================================== */
-
-/* Stats strip (used by traveling page) */
-.travel-stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 4px solid var(--color-ink); background: #fff; box-shadow: var(--shadow-neo-lg); }
-@media (max-width: 720px) { .travel-stats { grid-template-columns: 1fr; } }
-.travel-stat {
-  padding: 1.5rem 1.25rem 1.25rem;
-  border-right: 2px solid var(--color-ink);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.travel-stat:last-child { border-right: none; }
-@media (max-width: 720px) {
-  .travel-stat { border-right: none; border-bottom: 2px solid var(--color-ink); }
-  .travel-stat:last-child { border-bottom: none; }
-}
-.travel-stat__num {
-  font-family: var(--font-display); font-weight: 900;
-  font-size: clamp(44px, 5.5vw, 80px); line-height: 0.9;
-  font-variation-settings: "SOFT" 85, "opsz" 144, "WONK" 1;
-}
-.travel-stat__num--accent { color: var(--color-riso-red); }
-.travel-stat__num--narrow { font-size: clamp(28px, 3.2vw, 44px); letter-spacing: -0.01em; }
-.travel-stat__num-of { font-size: 0.5em; opacity: 0.25; font-weight: 900; letter-spacing: -0.01em; }
-.travel-stat__label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; margin-top: 0.4rem; }
 
 /* Section heads shared across traveling */
 .travel-head { margin: 3.5rem 0 1rem; padding-bottom: 0.6rem; border-bottom: 3px solid var(--color-ink); display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
@@ -87,16 +77,6 @@ body {
 
 /* Map card */
 .mapcard { border: 4px solid var(--color-ink); background: #fff; box-shadow: var(--shadow-neo-lg); padding: 1.25rem 1.5rem 1rem; position: relative; overflow: hidden; }
-.mapcard__header {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-  padding-bottom: 0.6rem; border-bottom: 1.5px solid var(--color-ink); margin-bottom: 0.75rem;
-  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700;
-}
-.mapcard__header strong {
-  font-family: var(--font-display); font-weight: 900; font-style: italic;
-  font-size: 1rem; letter-spacing: 0; text-transform: none;
-  font-variation-settings: "SOFT" 80, "opsz" 48, "WONK" 1;
-}
 .mapcard__canvas { width: 100%; position: relative; }
 .mapcard__canvas svg.chart { width: 100%; height: auto; display: block; }
 
@@ -109,7 +89,7 @@ body {
 .chart .citydot-label { font-family: var(--font-mono); font-size: 9px; font-weight: 700; fill: var(--color-ink); letter-spacing: 0.05em; pointer-events: none; }
 
 .mapcard__legend {
-  display: flex; gap: 1.75rem; padding-top: 0.75rem; margin-top: 0.25rem;
+  display: flex; gap: 0.75rem 1.5rem; padding-top: 0.75rem; margin-top: 0.25rem;
   border-top: 1.5px solid var(--color-ink); flex-wrap: wrap;
   font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
 }
@@ -136,7 +116,13 @@ body {
 .archive { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem 1.25rem; padding: 1rem 0.25rem 2rem; }
 @media (max-width: 1100px) { .archive { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 820px)  { .archive { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 520px)  { .archive { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px)  { .archive { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 359px) {
+  .archive { column-gap: 1rem; }
+  .archive .stamp { padding-inline: 0.6rem; }
+  .archive .stamp__name { font-size: 1rem; }
+  .archive .stamp__postmark { width: 46px; height: 46px; right: -8px; }
+}
 
 .stamp {
   --ink-color: var(--color-ink);
@@ -147,9 +133,7 @@ body {
   min-height: 128px;
   display: flex; flex-direction: column; justify-content: space-between;
   overflow: visible;
-  transition: transform 240ms cubic-bezier(.2,.7,.3,1), box-shadow 240ms;
 }
-.stamp:hover { transform: translate(-2px, -2px) rotate(0deg) !important; box-shadow: 6px 6px 0 0 var(--color-ink); }
 .stamp[data-continent="asia"]     { --ink-color: var(--color-riso-red);    background: #FFF1EF; }
 .stamp[data-continent="europe"]   { --ink-color: var(--color-blueprint);   background: #EDF0FF; }
 .stamp[data-continent="africa"]   { --ink-color: #8A6A10;                  background: var(--color-neo-yellow); }
@@ -190,6 +174,7 @@ body {
   font-size: 1.6rem; line-height: 1; filter: grayscale(1); padding: 0; background: transparent;
 }
 
+.stamp:has(.stamp__home-flag) { padding-bottom: 1.4rem; }
 .stamp__home-flag {
   position: absolute; bottom: -8px; left: -6px;
   background: var(--color-blueprint); color: var(--color-paper);
@@ -202,6 +187,7 @@ body {
 /* Called Home row */
 .homes { display: grid; grid-template-columns: repeat(4, 1fr); border: 4px solid var(--color-ink); box-shadow: var(--shadow-neo-lg); background: #fff; }
 @media (max-width: 820px) { .homes { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 359px) { .homes .home { padding-inline: 0.5rem; } }
 .home { padding: 1.5rem 1.25rem 1.25rem; border-right: 2px solid var(--color-ink); position: relative; overflow: hidden; min-height: 180px; }
 .home:last-child { border-right: none; }
 @media (max-width: 820px) {
@@ -219,11 +205,4 @@ body {
   font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; opacity: 0.7;
   margin-top: 0.75rem; padding-top: 0.5rem;
   border-top: 1.5px solid var(--color-ink); letter-spacing: 0.03em;
-}
-.home__dot { position: absolute; top: 1rem; right: 1rem; width: 14px; height: 14px; background: var(--color-blueprint); border: 2px solid var(--color-ink); }
-
-/* Staggered reveal for stamps */
-@media (prefers-reduced-motion: no-preference) {
-  .archive .stamp { opacity: 0; animation: stamp-drop 520ms cubic-bezier(.2, .8, .3, 1) forwards; }
-  @keyframes stamp-drop { from { opacity: 0; transform: translateY(14px) rotate(0); } to { opacity: 1; } }
 }

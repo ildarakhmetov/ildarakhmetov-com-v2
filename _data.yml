@@ -1,7 +1,7 @@
 metas:
   site: Ildar Akhmetov
   title: "=title"
-  description: "=description || Personal website of Ildar Akhmetov - Educator, Builder, and Leader."
+  description: "=description || Ildar Akhmetov teaches computing science at the University of Alberta, does research at Northeastern University, and mentors startup founders."
   image: "=thumbnail"
   lang: en
   generator: true

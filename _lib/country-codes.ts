@@ -267,6 +267,3 @@ export function metaFor(name: string): CountryMeta {
   }
   return meta;
 }
-
-/** Total number of sovereign states used for the "X of 195" framing. */
-export const WORLD_COUNTRY_COUNT = 195;

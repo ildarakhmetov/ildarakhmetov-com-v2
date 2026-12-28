@@ -30,7 +30,6 @@
     align-items: center;
     padding: 0 80px;
     gap: 56px;
-    position: relative;              /* containing block for .mark */
     min-height: 0;
   }
 
@@ -52,17 +51,6 @@
     font-size: 18px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-  }
-
-  /* divider-style red square in top-left, references the homepage divider motif */
-  .mark {
-    position: absolute;
-    top: 32px;
-    left: 32px;
-    width: 18px;
-    height: 18px;
-    background: #FF4133;
-    border: 3px solid #0D0D0D;
   }
 
   .photo {
@@ -90,30 +78,14 @@
   }
 
   h1 .red { color: #FF4133; }
-
-  .tagline {
-    margin-top: 28px;
-    font-weight: 600;
-    font-size: 32px;
-    letter-spacing: -0.015em;
-  }
-
-  .tagline .dot {
-    color: #FF4133;
-    font-weight: 700;
-    margin: 0 10px;
-  }
 </style>
 </head>
 <body>
   <main>
-    <span class="mark" aria-hidden="true"></span>
-
     <img class="photo" src="../assets/img/ildar.jpg" alt="">
 
     <div class="text">
       <h1>Ildar<br>Akhmetov<span class="red">.</span></h1>
-      <p class="tagline">Educator <span class="dot">·</span> Builder <span class="dot">·</span> Leader</p>
     </div>
   </main>
 

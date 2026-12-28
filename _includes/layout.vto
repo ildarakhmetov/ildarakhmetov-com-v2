@@ -39,7 +39,7 @@
         </div>
 
         <!-- Mobile hamburger -->
-        <button id="menu-toggle" class="md:hidden px-3 py-2 border-2 border-black bg-neo-yellow font-bold text-xl leading-none" aria-label="Toggle menu">☰</button>
+        <button id="menu-toggle" class="md:hidden px-3 py-2 border-2 border-black bg-neo-yellow font-bold text-xl leading-none" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button>
       </div>
 
       <!-- Mobile expandable menu -->
@@ -48,7 +48,6 @@
         <a href="https://256tips.dev/" class="font-semibold py-2 border-b border-ink/20">256 Tips</a>
         <a href="/publications/" class="font-semibold py-2 border-b border-ink/20">Publications</a>
         <a href="/talks/" class="font-semibold py-2 border-b border-ink/20">Talks</a>
-        <div class="pt-4 pb-1 text-xs uppercase tracking-widest font-bold opacity-60">Also</div>
         <a href="/teaching/" class="py-2 text-sm">Teaching</a>
         <a href="/programming/" class="py-2 text-sm">Programming</a>
         <a href="/running/" class="py-2 text-sm">Running</a>
@@ -63,13 +62,9 @@
       const menu = document.getElementById('menu');
       if (menuToggle && menu) {
         menuToggle.addEventListener('click', function() {
-          if (menu.classList.contains('hidden')) {
-            menu.classList.remove('hidden');
-            menu.classList.add('flex');
-          } else {
-            menu.classList.add('hidden');
-            menu.classList.remove('flex');
-          }
+          const collapsed = menu.classList.toggle('hidden');
+          menu.classList.toggle('flex', !collapsed);
+          menuToggle.setAttribute('aria-expanded', String(!collapsed));
         });
       }
     })();
@@ -81,16 +76,14 @@
 
   <footer class="border-t-4 border-black bg-white mt-16">
     <div class="max-w-6xl mx-auto px-4 md:px-8 py-6 flex flex-col md:flex-row md:items-baseline gap-4 md:gap-8">
-      <span class="text-xs uppercase tracking-widest font-bold text-riso-red">Also</span>
       <nav class="flex flex-wrap gap-x-6 gap-y-2 font-semibold text-sm">
         <a href="/teaching/" class="hover:text-riso-red transition-colors">Teaching</a>
         <a href="/programming/" class="hover:text-riso-red transition-colors">Programming</a>
         <a href="/running/" class="hover:text-riso-red transition-colors">Running</a>
         <a href="/traveling/" class="hover:text-riso-red transition-colors">Traveling</a>
       </nav>
-      <div class="md:ml-auto text-xs opacity-60 flex flex-col md:items-end gap-1">
-        <div>© 2026 Ildar Akhmetov</div>
-        <div>Built with Deno + Lume · <a href="https://github.com/ildarakhmetov/ildarakhmetov-com-v2" class="hover:text-riso-red transition-colors">Source</a></div>
+      <div class="md:ml-auto text-sm">
+        © 2026 Ildar Akhmetov · <a href="https://github.com/ildarakhmetov/ildarakhmetov-com-v2" class="underline underline-offset-2 hover:text-riso-red">Source</a>
       </div>
     </div>
   </footer>

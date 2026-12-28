@@ -11,7 +11,7 @@
  */
 
 import { parse as parseYaml } from "jsr:@std/yaml@^1.0.5";
-import { COUNTRIES, metaFor, WORLD_COUNTRY_COUNT } from "../_lib/country-codes.ts";
+import { metaFor } from "../_lib/country-codes.ts";
 import { buildMapFromTravelData } from "../_lib/travel-map.ts";
 
 interface YamlVisited {
@@ -103,7 +103,7 @@ for (const name of allNames) {
   metaFor(name); // throws if missing — loud build-time failure
 }
 
-/* ---------- Stamps (36 visited + 1 leaf-only Canada, sorted A–Z) ---------- */
+/* ---------- Stamps, sorted A–Z ---------- */
 
 const livedSet = new Set(data.lived);
 
@@ -177,9 +177,7 @@ const map = buildMapFromTravelData(topo, {
 
 /* ---------- Stats ---------- */
 
-const countryCount = allNames.size;
-
-// "Years abroad" = first international trip → latest one. Skip entries with
+// Show the first and latest international trips. Skip entries with
 // a "since birth" pattern like "1984-..." — that's residency, not a trip.
 const sinceBirthPattern = /^\d{4}-\.\.\.?$/;
 const travelYears = data.visited
@@ -188,7 +186,6 @@ const travelYears = data.visited
   .filter((y) => !Number.isNaN(y));
 const firstYearAbroad = travelYears.length ? Math.min(...travelYears) : null;
 const latestYear = travelYears.length ? Math.max(...travelYears) : null;
-const percentOfWorld = Math.round((countryCount / WORLD_COUNTRY_COUNT) * 100);
 
 /* ---------- Export ---------- */
 
@@ -199,9 +196,7 @@ export default {
   mapWidth: map.width,
   mapHeight: map.height,
   stats: {
-    countries: countryCount,
-    worldTotal: WORLD_COUNTRY_COUNT,
-    percentOfWorld,
+    countries: allNames.size,
     firstYearAbroad,
     latestYear,
     homes: data.lived.length,

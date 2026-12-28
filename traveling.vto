@@ -7,39 +7,14 @@ metas:
 
 <div class="not-prose">
 
-  <!-- Hero -->
-  <section class="mb-10 md:mb-14">
-    <h1 class="font-display font-black leading-[0.85] tracking-[-0.04em] text-[clamp(56px,11vw,148px)] m-0" style="font-variation-settings: 'SOFT' 90, 'opsz' 144, 'WONK' 1;">
-      Travel<em class="not-italic text-riso-red" style="font-style: italic; font-variation-settings: 'SOFT' 90, 'opsz' 144, 'WONK' 1;">.</em><br>ing
-    </h1>
-    <p class="mt-5 text-base md:text-lg opacity-75 max-w-[52ch]">
-      Countries I&rsquo;ve been to (so far), with the years I went.
-    </p>
-  </section>
+  <h1 class="font-display font-black leading-none tracking-[-0.04em] text-[clamp(48px,11vw,148px)]" style="font-variation-settings: 'SOFT' 90, 'opsz' 144, 'WONK' 1;">
+    Traveling<span class="text-riso-red">.</span>
+  </h1>
+  <p class="mt-5 mb-8 text-base md:text-lg">
+    I’ve been to {{ traveling_view.stats.countries }} countries and called {{ traveling_view.stats.homes }} of them home.
+  </p>
 
-  <!-- Stats -->
-  <section class="travel-stats mb-12">
-    <div class="travel-stat">
-      <div class="travel-stat__num travel-stat__num--accent">{{ traveling_view.stats.countries }}<span class="travel-stat__num-of"> / {{ traveling_view.stats.worldTotal }}</span></div>
-      <div class="travel-stat__label">Countries &middot; {{ traveling_view.stats.percentOfWorld }}% of the world</div>
-    </div>
-    <div class="travel-stat">
-      <div class="travel-stat__num travel-stat__num--narrow">{{ traveling_view.stats.firstYearAbroad }} &ndash; {{ traveling_view.stats.latestYear }}</div>
-      <div class="travel-stat__label">Years Abroad</div>
-    </div>
-    <div class="travel-stat">
-      <div class="travel-stat__num">{{ traveling_view.stats.homes }}</div>
-      <div class="travel-stat__label">Called Home</div>
-    </div>
-  </section>
-
-  <!-- Map -->
   <section class="mapcard mb-8" aria-label="World map">
-    <div class="mapcard__header">
-      <span>Atlas</span>
-      <strong>Where I&rsquo;ve been</strong>
-      <span>Natural Earth</span>
-    </div>
     <div class="mapcard__canvas" id="travel-map">
       <div class="map-tooltip" id="map-tooltip" role="status"><span id="tip-name"></span><span class="map-tooltip__years" id="tip-years"></span></div>
       {{ traveling_view.mapSvg }}
@@ -47,14 +22,14 @@ metas:
     <div class="mapcard__legend">
       <div class="mapcard__legend-item"><span class="mapcard__swatch mapcard__swatch--unvisited"></span> Not yet</div>
       <div class="mapcard__legend-item"><span class="mapcard__swatch mapcard__swatch--visited"></span> Been there</div>
-      <div class="mapcard__legend-item" style="margin-left:auto; opacity:0.6;">Hover a country for years</div>
+      <span class="ml-auto">Map data from Natural Earth</span>
     </div>
   </section>
 
   <!-- Stamps -->
   <div class="travel-head">
     <h2>Stamps</h2>
-    <span class="travel-head__meta">{{ traveling_view.stamps.length }} countries &middot; A&ndash;Z</span>
+    <span class="travel-head__meta">{{ traveling_view.stats.firstYearAbroad }}–{{ traveling_view.stats.latestYear }}</span>
   </div>
   <section class="archive">
     {{ for stamp of traveling_view.stamps }}
@@ -86,12 +61,10 @@ metas:
   <!-- Called Home -->
   <div class="travel-head">
     <h2>Called Home</h2>
-    <span class="travel-head__meta">in order encountered</span>
   </div>
   <section class="homes mb-8">
     {{ for home of traveling_view.homes }}
       <div class="home">
-        <span class="home__dot"></span>
         <div class="home__iso">{{ home.alpha3 }}</div>
         <div class="home__name">{{ home.name }}</div>
         <div class="home__years">{{ home.years }}</div>
