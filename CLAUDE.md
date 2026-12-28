@@ -20,7 +20,7 @@ Personal portfolio website for Ildar Akhmetov — educator, builder, and technol
 ```bash
 deno task serve    # Local dev server with watch mode
 deno task build    # Production build to _site/
-deno task test     # Run tests (BibTeX parser)
+deno task test     # Run BibTeX and tips parser tests
 deno task lume     # Run Lume CLI directly
 ```
 
@@ -30,8 +30,7 @@ deno task lume     # Run Lume CLI directly
 ildarakhmetov-com-v2/
 ├── _config.ts          # Lume site configuration (plugins, loaders, transforms)
 ├── deno.json           # Deno tasks, imports, compiler options
-├── tailwind.config.ts  # Tailwind theme (neo colors, shadows)
-├── styles.css          # Global CSS (imports Tailwind + Typography)
+├── styles.css          # Tailwind theme, shared typography and page layouts
 ├── _data/              # YAML + BibTeX data files
 │   ├── programming.yaml
 │   ├── teaching.yaml
@@ -85,12 +84,11 @@ url: /blog/slug/
 - Lume passes data files as template variables automatically
 
 ### Design System
-The site uses a **neomorphic/retro** visual style:
-- **Borders:** `border-4 border-black` (thick, no rounding)
-- **Shadows:** `shadow-neo` or `shadow-neo-lg` (custom Tailwind utilities)
-- **Colors:** Custom `neo-yellow`, `neo-pink`, `neo-blue`, `neo-green` palette
-- **Typography:** Heavy weights (`font-black`, `font-bold`)
-- Avoid `rounded-*` classes — the design intentionally uses sharp corners
+Use the `ildar.dev` wordmark and `assets/mark.svg` in the shared header.
+The theme in `styles.css` pairs locally hosted Manrope for text with Saira
+for headlines. Homepage headings in `.work` pair light Manrope with semibold
+Saira above a short fading line. Section pages use solid Saira with a colored
+period in `.banner` and group entries with `.directory` and `.series`.
 
 ### Image Optimization
 - Place blog images in `assets/img/blog/`
@@ -103,6 +101,7 @@ The site uses a **neomorphic/retro** visual style:
 Structured data powering non-blog pages. Edit these to update content:
 - `programming.yaml` — Tech stack entries with name, icon, status
 - `teaching.yaml` — University courses organized by semester
+- `talks.yaml` — Talks, with a unique `featured` anchor for each homepage selection
 - `running.yaml` — Race results (marathons, half-marathons)
 - `traveling.yaml` — Countries visited with years
 
@@ -169,6 +168,11 @@ The 256 Tips series lives in its own repo now: `~/sites/256tips.dev`
 Old `/256tipsdev/*` URLs 301-redirect there via a Cloudflare rule on this
 zone. `assets/img/og/tips/` is kept only for cached social shares — do not
 add to it.
+
+The homepage loads the latest three entries from the public index at build
+time via `_lib/tips.ts`. The index exposes tip numbers and dates in publication
+order. Keep the offline fallback in `_data/tips.ts` usable without a checkout
+of the other project.
 
 ### New Publication
 Add a BibTeX entry to `_data/publications.bib`. The parser handles rendering automatically.

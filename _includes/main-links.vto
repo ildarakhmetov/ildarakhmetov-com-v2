@@ -1,0 +1,5 @@
+<a href="/teaching/"{{ if url === "/teaching/" }} aria-current="page"{{ /if }}>Teaching</a>
+<a href="https://256tips.dev/">256 Tips <span aria-hidden="true">↗</span></a>
+<a href="/talks/"{{ if url === "/talks/" }} aria-current="page"{{ /if }}>Talks</a>
+<a href="/publications/"{{ if url === "/publications/" }} aria-current="page"{{ /if }}>Publications</a>
+<a href="/blog/"{{ if url === "/blog/" }} aria-current="page"{{ else if url.startsWith("/blog/") }} aria-current="true"{{ /if }}>Blog</a>

@@ -6,123 +6,57 @@ metas:
 ---
 
 {{ set posts = search.pages("post", "date=desc") }}
+{{ set latest = posts.find((post) => post.kind !== "note") || posts[0] }}
 
-<div class="not-prose">
-{{ if posts.length === 0 }}
-
-  <div class="border-4 border-black bg-neo-yellow p-8 text-center">
-    <p class="text-xl font-bold">No posts yet.</p>
+<header class="banner blue">
+  <div class="wrap">
+    <h1>{{ title }}</h1>
+    {{ if latest }}<p>Posts and notes on teaching computer science, writing software, and running.</p>{{ /if }}
   </div>
-
-{{ else }}
-
-  {{ set latest = posts.find((post) => post.kind !== "note") || posts[0] }}
-  {{ set archive = posts.filter((p) => p !== latest) }}
-  {{ set yearGroups = archive |> groupByYear }}
-  {{ set latestTags = latest.tags |> displayTags }}
-  {{ set latestRt = latest.readingTime }}
-
-  <h1 class="font-display font-black italic leading-[0.86] tracking-[-0.04em] mb-10 md:mb-14 text-[clamp(56px,10vw,120px)]"
-      style="font-variation-settings: 'SOFT' 90, 'opsz' 144, 'WONK' 1;">
-    Blog<span class="text-riso-red not-italic">.</span>
-  </h1>
-
-  <article class="mb-12 md:mb-16 border-4 border-black shadow-neo-lg bg-white">
-    <a href="{{ latest.url }}" class="block group">
-      <div class="grid {{ if latest.thumbnail }}md:grid-cols-[1fr_1.15fr]{{ /if }}">
+</header>
+<div class="wrap directory">
+  {{ if latest }}
+    <article>
+      <a class="lead-post" href="{{ latest.url }}">
         {{ if latest.thumbnail }}
-        <div class="relative border-b-4 md:border-b-0 md:border-r-4 border-black overflow-hidden bg-paper">
           <img
-            src="/{{ latest.thumbnail }}"
+            src="/{{ latest.thumbnail.replace(/^\//, '') }}"
             alt=""
             decoding="async"
-            sizes="(min-width: 1024px) 32rem, (min-width: 768px) 48vw, 100vw"
+            sizes="(min-width: 1024px) 25rem, (min-width: 701px) 33vw, 90vw"
             transform-images="avif webp jpg 768 1280"
-            class="w-full h-full object-cover aspect-[4/3] block"
-          />
-        </div>
+          >
         {{ /if }}
-        <div class="p-6 md:p-10 flex flex-col justify-center">
-          <p class="font-mono text-[11px] uppercase tracking-widest font-bold mb-4">
-            <span class="text-riso-red">Latest</span>
-            <span class="opacity-40 mx-1.5">·</span>
-            <time>{{ latest.date |> date("d MMM yyyy") }}</time>
-            <span class="opacity-40 mx-1.5">·</span>
-            <span>{{ latestRt }} min read</span>
-          </p>
-          <h2 class="font-display font-black italic leading-[0.95] tracking-[-0.03em] mb-5 m-0 text-[clamp(32px,5.5vw,72px)] group-hover:text-riso-red transition-colors"
-              style="font-variation-settings: 'SOFT' 85, 'opsz' 144, 'WONK' 1;">
-            {{ latest.title }}
-          </h2>
-          {{ if latest.description }}
-          <p class="text-base md:text-lg italic opacity-75 leading-snug mb-5 max-w-[58ch]">
-            {{ latest.description }}
-          </p>
-          {{ /if }}
-          {{ if latestTags.length > 0 }}
-          <div class="flex flex-wrap gap-1.5 mt-1">
-            {{ for tag of latestTags }}
-            <span class="font-mono text-[10px] uppercase tracking-widest font-bold px-2 py-1 border border-black bg-paper">
-              {{ tag }}
-            </span>
-            {{ /for }}
-          </div>
-          {{ /if }}
+        <div>
+          <p class="meta"><strong>Latest</strong> · <time>{{ latest.date |> date("d MMM yyyy") }}</time> · {{ latest.readingTime }} min read</p>
+          <h2>{{ latest.title }}</h2>
+          {{ if latest.description }}<p>{{ latest.description }}</p>{{ /if }}
+          {{ set labels = latest.tags |> displayTags }}
+          {{ if labels.length }}<p class="tags">{{ labels.join(" · ") }}</p>{{ /if }}
         </div>
-      </div>
-    </a>
-  </article>
-
-  {{ if yearGroups.length > 0 }}
-  <div class="space-y-14 md:space-y-20">
-    {{ for group of yearGroups }}
-    <section class="flex flex-col md:flex-row md:gap-6 lg:gap-10" aria-labelledby="year-{{ group.year }}">
-      <header class="md:flex-shrink-0 md:w-[18vw] md:max-w-[218px] md:sticky md:top-6 md:self-start mb-3 md:mb-0">
-        <h2 id="year-{{ group.year }}"
-            class="font-display font-black italic leading-none m-0 text-[clamp(48px,7vw,88px)]"
-            style="font-variation-settings: 'SOFT' 80, 'opsz' 144, 'WONK' 1;">
-          {{ group.year }}
-        </h2>
-      </header>
-
-      {{ set showAnnotation = group.year >= 2025 }}
-      <ol class="flex-1 min-w-0 list-none p-0 m-0 border-t-2 border-black">
-        {{ for post of group.posts }}
-        {{ set rt = post.readingTime }}
-        <li class="border-b border-black/40 last:border-b-2 last:border-black">
-          <a href="{{ post.url }}"
-             class="block py-4 md:py-5 px-1 md:px-2 transition-colors hover:bg-neo-yellow md:grid md:grid-cols-[4rem_1fr_4rem] lg:grid-cols-[88px_1fr_88px] md:gap-4 lg:gap-6 md:items-baseline">
-            <time class="block font-mono text-[11px] uppercase tracking-widest font-bold opacity-60 mb-1 md:mb-0">
-              {{ post.date |> date("dd MMM") }}
-            </time>
-            <div class="min-w-0">
-              <h3 class="m-0 font-display font-bold leading-tight text-lg md:text-xl tracking-[-0.005em]"
-                  style="font-variation-settings: 'opsz' 24;">
-                {{ post.title }}
-              </h3>
-              {{ if showAnnotation && post.description }}
-              <p class="mt-1.5 text-sm italic opacity-80 leading-snug line-clamp-2 max-w-[60ch]">
-                {{ post.description }}
-              </p>
-              {{ /if }}
-            </div>
-            <span class="block font-mono text-[10px] uppercase tracking-widest font-bold mt-2 md:mt-0 md:text-right">
-              {{ if post.kind === "note" }}
-              <span class="opacity-70">Note</span>
-              {{ else if rt >= 10 }}
-              <span class="inline-block bg-blueprint text-paper px-2 py-1 border-2 border-black">{{ rt }} min</span>
-              {{ else }}
-              <span class="opacity-70">{{ rt }} min</span>
-              {{ /if }}
-            </span>
-          </a>
-        </li>
-        {{ /for }}
-      </ol>
-    </section>
+      </a>
+    </article>
+    {{ set archive = posts.filter((p) => p !== latest) }}
+    {{ for group of archive |> groupByYear }}
+      <section class="series">
+        <h2 id="year-{{ group.year }}" class="series-label year">{{ group.year }}</h2>
+        <ol>
+          {{ for post of group.entries }}
+            <li>
+              <a class="post-line" href="{{ post.url }}">
+                <time>{{ post.date |> date("dd MMM") }}</time>
+                <div>
+                  <h3>{{ post.title }}</h3>
+                  {{ if group.year >= 2025 && post.description }}<p>{{ post.description }}</p>{{ /if }}
+                </div>
+                <small>{{ if post.kind === "note" }}Note{{ else }}{{ post.readingTime }} min{{ /if }}</small>
+              </a>
+            </li>
+          {{ /for }}
+        </ol>
+      </section>
     {{ /for }}
-  </div>
+  {{ else }}
+    <p>No posts yet.</p>
   {{ /if }}
-
-{{ /if }}
 </div>

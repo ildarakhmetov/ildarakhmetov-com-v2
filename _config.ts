@@ -57,22 +57,22 @@ site.filter("displayTags", (tags: unknown): string[] => {
   return list.filter((t) => t && t !== "post").slice(0, 3);
 });
 
-// Bucket posts by publication year, newest year first.
-type PostLike = { date?: Date | string };
+// Posts have a publication date, talks and papers already have a year.
+type DatedEntry = { date?: Date | string; year?: number | string };
 site.filter(
   "groupByYear",
-  (posts: unknown): { year: number; posts: PostLike[] }[] => {
-    const list = Array.isArray(posts) ? (posts as PostLike[]) : [];
-    const groups = new Map<number, PostLike[]>();
-    for (const p of list) {
-      const d = p.date ? new Date(p.date) : null;
-      const y = d && !isNaN(d.getTime()) ? d.getFullYear() : 0;
+  (items: unknown) => {
+    const list = Array.isArray(items) ? (items as DatedEntry[]) : [];
+    const groups = new Map<number, DatedEntry[]>();
+    for (const item of list) {
+      const y = Number(item.year) ||
+        (item.date && new Date(item.date).getFullYear()) || 0;
       if (!groups.has(y)) groups.set(y, []);
-      groups.get(y)!.push(p);
+      groups.get(y)!.push(item);
     }
     return Array.from(groups.entries())
       .sort((a, b) => b[0] - a[0])
-      .map(([year, posts]) => ({ year, posts }));
+      .map(([year, entries]) => ({ year, entries }));
   },
 );
 

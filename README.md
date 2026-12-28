@@ -1,6 +1,7 @@
-# ildarakhmetov.com
+# ildar.dev
 
-Source code for my personal website at [ildarakhmetov.com](https://ildarakhmetov.com/).
+My personal website uses [ildar.dev](https://ildar.dev/) as its identity.
+[ildarakhmetov.com](https://ildarakhmetov.com/) is the canonical domain.
 
 This repo is public as part of "building in public" - feel free to browse the code or use it as inspiration for your own site!
 
@@ -16,6 +17,7 @@ Built with [Deno](https://deno.com/) and [Lume](https://lume.land/) static site 
 
 ## What's Inside
 
+- The three most recent articles from [256 Tips for Junior Devs](https://256tips.dev/)
 - 📝 Blog with markdown posts
 - 📚 Publications page (parsed from BibTeX)
 - 💻 Programming projects showcase
@@ -36,6 +38,23 @@ Built with [Deno](https://deno.com/) and [Lume](https://lume.land/) static site 
 ├── styles.css          # Tailwind CSS styles
 └── deno.json           # Deno configuration and tasks
 ```
+
+## Development
+
+Run `deno task serve` for local development and `deno task build` to generate
+`_site/`. Run `deno task test` for the parser tests.
+
+The homepage reads the latest semester from `_data/teaching.yaml` and selected
+talks from `_data/talks.yaml`. The `featured` value is a unique fragment ID for
+each selected talk. Use `short_title` for a shorter homepage title.
+
+Each build refreshes the three tips from the public 256tips.dev index, which
+includes the tip numbers omitted from RSS. If it cannot load or parse the index,
+the build logs a warning and uses the saved entries in `_data/tips.ts`.
+
+Manrope and Saira are self-hosted with their licenses in `assets/fonts/`.
+After changing the homepage identity or speaker photo, update `_og/home.html`
+and run `deno task og` to refresh the social preview.
 
 ## Blog Thumbnail Convention
 

@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FF4133">
-  <title>{{ title }}</title>
+  <meta name="theme-color" content="#121823">
+  <title>{{ title |> escape }} · ildar.dev</title>
   <link rel="canonical" href="{{ url |> url(true) }}">
   {{ if og_image_width }}<meta property="og:image:width" content="{{ og_image_width }}">{{ /if }}
   {{ if og_image_height }}<meta property="og:image:height" content="{{ og_image_height }}">{{ /if }}
-  {{ if og_image_alt }}<meta property="og:image:alt" content="{{ og_image_alt }}">{{ /if }}
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F3EDE1'/%3E%3Crect x='0' y='82' width='100' height='18' fill='%23FF4133'/%3E%3Ctext x='50' y='66' text-anchor='middle' font-family='Georgia, serif' font-size='60' font-weight='900' fill='%230D0D0D'%3EIA%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  {{ if og_image_alt }}<meta property="og:image:alt" content="{{ og_image_alt |> escape }}">{{ /if }}
+  <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/saira-latin-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 
   <!-- Google Analytics -->
@@ -24,66 +23,67 @@
     gtag('config', 'G-TXPZSQ7489');
   </script>
 </head>
-<body class="bg-paper font-sans antialiased">
-  <nav class="border-b-4 border-black bg-white">
-    <div class="max-w-6xl mx-auto px-4 md:px-8 py-4">
-      <div class="flex justify-between items-center gap-6">
-        <a href="/" class="font-display font-black text-xl md:text-2xl leading-none hover:text-riso-red transition-colors" style="font-variation-settings: 'SOFT' 80, 'opsz' 48, 'WONK' 1;">Ildar Akhmetov</a>
-
-        <!-- Desktop promoted links -->
-        <div class="hidden md:flex items-baseline gap-6">
-          <a href="/blog/" class="font-semibold hover:text-riso-red transition-colors">Blog</a>
-          <a href="https://256tips.dev/" class="font-semibold hover:text-riso-red transition-colors">256 Tips</a>
-          <a href="/publications/" class="font-semibold hover:text-riso-red transition-colors">Publications</a>
-          <a href="/talks/" class="font-semibold hover:text-riso-red transition-colors">Talks</a>
-        </div>
-
-        <!-- Mobile hamburger -->
-        <button id="menu-toggle" class="md:hidden px-3 py-2 border-2 border-black bg-neo-yellow font-bold text-xl leading-none" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button>
-      </div>
-
-      <!-- Mobile expandable menu -->
-      <div id="menu" class="hidden md:hidden flex-col mt-4 pb-2">
-        <a href="/blog/" class="font-semibold py-2 border-b border-ink/20">Blog</a>
-        <a href="https://256tips.dev/" class="font-semibold py-2 border-b border-ink/20">256 Tips</a>
-        <a href="/publications/" class="font-semibold py-2 border-b border-ink/20">Publications</a>
-        <a href="/talks/" class="font-semibold py-2 border-b border-ink/20">Talks</a>
-        <a href="/teaching/" class="py-2 text-sm">Teaching</a>
-        <a href="/programming/" class="py-2 text-sm">Programming</a>
-        <a href="/running/" class="py-2 text-sm">Running</a>
-        <a href="/traveling/" class="py-2 text-sm">Traveling</a>
-      </div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="ildar.dev — Ildar Akhmetov home">
+        <img src="/assets/mark.svg" width="32" height="32" alt="">ildar<span>.dev</span>
+      </a>
+      <nav class="primary" aria-label="Main">
+        {{ include "main-links.vto" }}
+        <a class="email" href="mailto:hi@ildar.dev">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+          hi@ildar.dev
+        </a>
+        <details>
+          <summary aria-label="Menu">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 5h22M1 12h22M1 19h22"/></svg>
+          </summary>
+          <div class="menu">
+            {{ include "main-links.vto" }}
+            <a href="/programming/">Programming</a>
+            <a href="/running/">Running</a>
+            <a href="/traveling/">Traveling</a>
+          </div>
+        </details>
+      </nav>
     </div>
-  </nav>
-
+  </header>
   <script>
-    (function() {
-      const menuToggle = document.getElementById('menu-toggle');
-      const menu = document.getElementById('menu');
-      if (menuToggle && menu) {
-        menuToggle.addEventListener('click', function() {
-          const collapsed = menu.classList.toggle('hidden');
-          menu.classList.toggle('flex', !collapsed);
-          menuToggle.setAttribute('aria-expanded', String(!collapsed));
-        });
+    const menu = document.querySelector('.primary details');
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener('focusout', event => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        menu.open = false;
+        menu.querySelector('summary').focus();
       }
-    })();
+    });
   </script>
-
-  <main class="max-w-6xl mx-auto p-4 md:p-8 prose prose-lg prose-headings:font-black prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-h4:text-xl prose-ul:list-disc prose-ul:ml-6">
+  <main id="main">
     {{ content }}
   </main>
-
-  <footer class="border-t-4 border-black bg-white mt-16">
-    <div class="max-w-6xl mx-auto px-4 md:px-8 py-6 flex flex-col md:flex-row md:items-baseline gap-4 md:gap-8">
-      <nav class="flex flex-wrap gap-x-6 gap-y-2 font-semibold text-sm">
-        <a href="/teaching/" class="hover:text-riso-red transition-colors">Teaching</a>
-        <a href="/programming/" class="hover:text-riso-red transition-colors">Programming</a>
-        <a href="/running/" class="hover:text-riso-red transition-colors">Running</a>
-        <a href="/traveling/" class="hover:text-riso-red transition-colors">Traveling</a>
-      </nav>
-      <div class="md:ml-auto text-sm">
-        © 2026 Ildar Akhmetov · <a href="https://github.com/ildarakhmetov/ildarakhmetov-com-v2" class="underline underline-offset-2 hover:text-riso-red">Source</a>
+  <footer>
+    {{ set marathons = running.marathons.filter((race) => race.status !== "training").length }}
+    {{ set halves = running.half_marathons.filter((race) => race.status !== "training").length }}
+    <nav class="wrap paths" aria-label="More about Ildar">
+      <a href="/programming/">Programming <span>Tools and languages</span></a>
+      <a href="/running/">Running <span>{{ marathons }} marathon{{ if marathons !== 1 }}s{{ /if }}, {{ halves }} half-marathon{{ if halves !== 1 }}s{{ /if }}</span></a>
+      <a href="/traveling/">Traveling <span>{{ traveling_view.stats.countries }} countries</span></a>
+    </nav>
+    <div class="colophon">
+      <div class="wrap foot">
+        <span>© {{ new Date().getFullYear() }} Ildar Akhmetov</span>
+        <div>
+          <a href="https://www.strava.com/athletes/65861699">Strava</a>
+          <a href="mailto:hi@ildar.dev">hi@ildar.dev</a>
+          <a href="https://github.com/ildarakhmetov/ildarakhmetov-com-v2">Source</a>
+        </div>
       </div>
     </div>
   </footer>

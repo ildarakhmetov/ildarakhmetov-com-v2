@@ -5,16 +5,14 @@ metas:
   description: "Countries I've been to (so far), with the years I went."
 ---
 
-<div class="not-prose">
-
-  <h1 class="font-display font-black leading-none tracking-[-0.04em] text-[clamp(48px,11vw,148px)]" style="font-variation-settings: 'SOFT' 90, 'opsz' 144, 'WONK' 1;">
-    Traveling<span class="text-riso-red">.</span>
-  </h1>
-  <p class="mt-5 mb-8 text-base md:text-lg">
-    I’ve been to {{ traveling_view.stats.countries }} countries and called {{ traveling_view.stats.homes }} of them home.
-  </p>
-
-  <section class="mapcard mb-8" aria-label="World map">
+<header class="banner mint">
+  <div class="wrap">
+    <h1>{{ title }}</h1>
+    <p>I’ve been to {{ traveling_view.stats.countries }} countries and called {{ traveling_view.stats.homes }} of them home.</p>
+  </div>
+</header>
+<div class="wrap directory">
+  <section class="mapcard" aria-label="World map">
     <div class="mapcard__canvas" id="travel-map">
       <div class="map-tooltip" id="map-tooltip" role="status"><span id="tip-name"></span><span class="map-tooltip__years" id="tip-years"></span></div>
       {{ traveling_view.mapSvg }}
@@ -31,7 +29,7 @@ metas:
     <h2>Stamps</h2>
     <span class="travel-head__meta">{{ traveling_view.stats.firstYearAbroad }}–{{ traveling_view.stats.latestYear }}</span>
   </div>
-  <section class="archive">
+  <section class="stamps">
     {{ for stamp of traveling_view.stamps }}
       <article class="stamp" data-continent="{{ stamp.continent }}" style="transform: rotate({{ stamp.rotation }}deg);">
         <div class="stamp__iso">{{ stamp.alpha3 }}</div>
@@ -62,7 +60,7 @@ metas:
   <div class="travel-head">
     <h2>Called Home</h2>
   </div>
-  <section class="homes mb-8">
+  <section class="homes">
     {{ for home of traveling_view.homes }}
       <div class="home">
         <div class="home__iso">{{ home.alpha3 }}</div>
@@ -92,7 +90,9 @@ metas:
   function hide() { tip.classList.remove('is-visible'); }
   function move(e) {
     const rect = map.getBoundingClientRect();
-    tip.style.left = (e.clientX - rect.left) + 'px';
+    const halfWidth = tip.offsetWidth / 2;
+    const x = Math.max(halfWidth, Math.min(e.clientX - rect.left, rect.width - halfWidth));
+    tip.style.left = x + 'px';
     tip.style.top  = (e.clientY - rect.top)  + 'px';
   }
 

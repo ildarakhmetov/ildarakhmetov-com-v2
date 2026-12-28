@@ -32,6 +32,7 @@ entries:
 
   - year: 2026
     title: "The Skills AI Can't Replace"
+    featured: skills-ai-nairobi
     venue: Northeastern Global Study Expo Africa
     location: Nairobi, Kenya
     type: keynote
@@ -101,6 +102,8 @@ entries:
 
   - year: 2026
     title: "The Solo Orchestrator: Managing AI Agents and Mentoring Future Talent"
+    featured: solo-orchestrator
+    short_title: The Solo Orchestrator
     venue: Women in Tech Regatta
     location: Vancouver, BC
     type: talk
@@ -125,6 +128,7 @@ entries:
 
   - year: 2025
     title: "Can You Get Hired Without a Degree in 2025?"
+    featured: degree-podcast
     venue: Think Forward Podcast
     location: Remote
     type: podcast

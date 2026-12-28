@@ -5,36 +5,36 @@ metas:
   description: "Research papers and academic contributions by Ildar Akhmetov."
 ---
 
-<div class="max-w-none">
-  <h1 class="text-4xl font-black mb-8">Publications</h1>
-
-  <div class="not-prose max-w-3xl">
-    {{ for index, publication of publications }}
-      {{ if index === 0 || publications[index - 1].year !== publication.year }}
-        <h2 class="font-display font-black text-5xl md:text-6xl text-blueprint mt-16 first:mt-0 mb-6 leading-none" style="font-variation-settings: 'SOFT' 80, 'opsz' 144;">
-          {{ publication.year }}
-        </h2>
-      {{ /if }}
-
-      <article class="mb-8 pl-6 border-l-2 border-ink">
-        <h3 class="font-display text-xl leading-tight mb-2" style="font-variation-settings: 'SOFT' 40, 'opsz' 24; font-weight: 700;">
-          {{ if publication.url }}
-            <a href="{{ publication.url }}" target="_blank" rel="noopener noreferrer" class="hover:text-riso-red transition-colors">{{ publication.title }}</a>
-          {{ else if publication.doi }}
-            <a href="https://doi.org/{{ publication.doi }}" target="_blank" rel="noopener noreferrer" class="hover:text-riso-red transition-colors">{{ publication.title }}</a>
-          {{ else }}
-            {{ publication.title }}
-          {{ /if }}
-        </h3>
-
-        <p class="text-sm mb-1 leading-snug">
-          {{ for aIndex, author of publication.formattedAuthors }}{{ if author.isHighlighted }}<strong class="font-bold">{{ author.name }}</strong>{{ else }}<span class="opacity-70">{{ author.name }}</span>{{ /if }}{{ if aIndex < publication.formattedAuthors.length - 1 }}{{ if aIndex === publication.formattedAuthors.length - 2 }} and {{ else }}, {{ /if }}{{ /if }}{{ /for }}
-        </p>
-
-        <p class="text-sm italic opacity-60 leading-snug">
-          {{ if publication.journal }}{{ publication.journal }}{{ else if publication.booktitle }}{{ publication.booktitle }}{{ /if }}{{ if publication.volume }}, {{ publication.volume }}{{ /if }}{{ if publication.number }}({{ publication.number }}){{ /if }}{{ if publication.publisher }} · {{ publication.publisher }}{{ else if publication.organization }} · {{ publication.organization }}{{ /if }}
-        </p>
-      </article>
-    {{ /for }}
+<header class="banner blue">
+  <div class="wrap">
+    <h1>{{ title }}</h1>
+    <a href="https://scholar.google.com/citations?user=_ffxHv8AAAAJ">Google Scholar ↗</a>
   </div>
+</header>
+<div class="wrap directory">
+  {{ for group of publications |> groupByYear }}
+    <section class="series">
+      <h2 class="series-label year">{{ group.year }}</h2>
+      <div>
+        {{ for paper of group.entries }}
+          {{ set link = paper.url || (paper.doi && "https://doi.org/" + paper.doi) }}
+          <article class="listing paper">
+            <h3>
+              {{ if link }}
+                <a href="{{ link }}">{{ paper.title }} <span aria-hidden="true">↗</span></a>
+              {{ else }}
+                {{ paper.title }}
+              {{ /if }}
+            </h3>
+            <p>
+              {{ for i, author of paper.formattedAuthors }}{{ if i }}{{ if i === paper.formattedAuthors.length - 1 }} and {{ else }}, {{ /if }}{{ /if }}{{ if author.isHighlighted }}<strong>{{ author.name }}</strong>{{ else }}{{ author.name }}{{ /if }}{{ /for }}
+            </p>
+            <p class="venue">
+              {{ paper.journal || paper.booktitle || "" }}{{ if paper.volume }}, {{ paper.volume }}{{ /if }}{{ if paper.number }}({{ paper.number }}){{ /if }}{{ if paper.publisher || paper.organization }} · {{ paper.publisher || paper.organization }}{{ /if }}
+            </p>
+          </article>
+        {{ /for }}
+      </div>
+    </section>
+  {{ /for }}
 </div>

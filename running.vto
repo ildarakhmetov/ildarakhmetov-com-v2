@@ -5,26 +5,24 @@ metas:
   description: "Marathon and half-marathon races completed by Ildar Akhmetov."
 ---
 
-<div class="not-prose max-w-3xl">
-  <header class="flex items-baseline justify-between gap-4 flex-wrap mb-10">
-    <h1 class="text-4xl font-black">Running</h1>
-    <a href="https://www.strava.com/athletes/65861699" target="_blank" class="underline underline-offset-2 font-bold hover:bg-neo-yellow">Strava ↗</a>
-  </header>
-
+<header class="banner rose">
+  <div class="wrap">
+    <h1>{{ title }}</h1>
+    <a href="https://www.strava.com/athletes/65861699">Strava ↗</a>
+  </div>
+</header>
+<div class="wrap directory">
   {{ for group of [{ title: "Marathons", races: running.marathons }, { title: "Half-marathons", races: running.half_marathons }] }}
-  <section class="mb-10">
-    <h2 class="text-3xl font-black mb-4">{{ group.title }}</h2>
-    <ul class="border-t-2 border-ink divide-y divide-ink/30">
-      {{ for race of group.races }}
-      <li class="flex items-baseline justify-between gap-4 py-3">
-        <span class="font-semibold">
-          {{ race.name }}
-          {{ if race.status === "training" }}<span class="text-sm font-normal">(currently training)</span>{{ /if }}
-        </span>
-        <span class="tabular-nums">{{ race.year }}</span>
-      </li>
-      {{ /for }}
-    </ul>
-  </section>
+    <section class="series">
+      <h2 class="series-label">{{ group.title }}</h2>
+      <ul>
+        {{ for race of group.races }}
+          <li class="race">
+            <span>{{ race.name }}{{ if race.status === "training" }} <small>(currently training)</small>{{ /if }}</span>
+            <time>{{ race.year }}</time>
+          </li>
+        {{ /for }}
+      </ul>
+    </section>
   {{ /for }}
 </div>
