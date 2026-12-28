@@ -9,7 +9,7 @@ import sitemap from "lume/plugins/sitemap.ts";
 import { BibtexParser } from "./_lib/bibtex-parser.ts";
 
 // Use environment variable for location, or default to production URL
-const siteUrl = Deno.env.get("SITE_URL") || "https://ildarakhmetov.com/";
+const siteUrl = Deno.env.get("SITE_URL") || "https://ildar.dev/";
 
 const site = lume({
   location: new URL(siteUrl),

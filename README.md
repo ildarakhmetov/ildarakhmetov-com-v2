@@ -1,7 +1,8 @@
 # ildar.dev
 
-My personal website uses [ildar.dev](https://ildar.dev/) as its identity.
-[ildarakhmetov.com](https://ildarakhmetov.com/) is the canonical domain.
+My personal website lives at [ildar.dev](https://ildar.dev/).
+Links to [ildarakhmetov.com](https://ildarakhmetov.com/) redirect to the same
+path on ildar.dev, including any query string.
 
 This repo is public as part of "building in public" - feel free to browse the code or use it as inspiration for your own site!
 

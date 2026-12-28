@@ -1,10 +1,10 @@
 # CLAUDE.md
 
-This file provides context for AI assistants working on the ildarakhmetov.com personal website.
+This file provides context for AI assistants working on the ildar.dev personal website.
 
 ## Project Overview
 
-Personal portfolio website for Ildar Akhmetov — educator, builder, and technology leader. Built with Deno + Lume (static site generator) and deployed to GitHub Pages at https://ildarakhmetov.com/.
+Personal portfolio website for Ildar Akhmetov — educator, builder, and technology leader. Built with Deno + Lume (static site generator) and deployed to GitHub Pages at https://ildar.dev/.
 
 ## Tech Stack
 
@@ -119,7 +119,7 @@ BibTeX format. The custom loader in `_config.ts` parses this via `_lib/bibtex-pa
 
 | Variable             | Default                      | Purpose                         |
 |----------------------|------------------------------|---------------------------------|
-| `SITE_URL`           | `https://ildarakhmetov.com/` | Full base URL for the site |
+| `SITE_URL`           | `https://ildar.dev/` | Full base URL for the site |
 
 ## Deployment
 
@@ -127,20 +127,20 @@ Pushes to `main` trigger `.github/workflows/deploy.yml`, which:
 1. Builds the site with `deno task build`
 2. Deploys `_site/` to GitHub Pages
 
-The `CNAME` file at the repo root sets the custom domain.
+The GitHub Pages custom domain is set in the repository's Pages settings.
+Keep `CNAME` and the Lume base URL in sync with that setting. A custom
+Actions deployment does not change the domain from the file.
 
-## ildar.dev (identity domain)
+## Domain routing
 
-`ildar.dev` is a redirect/email layer, not a site — ildarakhmetov.com stays
-canonical. Everything lives in the Cloudflare zone for ildar.dev (set up
-2026-07):
-
-- **Redirects:** a Cloudflare Worker (`ildar-dev-redirects`, routed on
-  `ildar.dev/*` and `www.ildar.dev/*`) serves short links (`/yt` → YouTube,
-  `/gh` → GitHub, `/li` → LinkedIn, `/tips` → 256tips.dev) and 301s every
-  other path to the same path on ildarakhmetov.com. A Worker is used instead
-  of native Redirect Rules only because the MCP OAuth token lacked the
-  rulesets scope; edit the Worker to add short links.
+- The canonical domain is `https://ildar.dev/`. Cloudflare proxies the apex
+  to GitHub Pages. The Worker `ildar-dev-redirects` handles `ildar.dev/*` and
+  `www.ildar.dev/*`. It normalizes HTTP and www, keeps the `/yt`, `/gh`, `/li`
+  and `/tips` shortcuts, and passes ordinary HTTPS requests to the origin.
+  Deploy `_lib/ildar-dev-redirects.js` separately to update the Worker.
+- Cloudflare Single Redirects on `ildarakhmetov.com` send the apex and www to
+  `https://ildar.dev` with the original path and query string. Keep the
+  two legacy 256 Tips rules ahead of the general redirect.
 - **Email:** Cloudflare Email Routing forwards `hi@ildar.dev` → Gmail.
   SPF includes `_spf.google.com` (for Gmail send-as); DMARC is `p=none`.
 
@@ -165,8 +165,7 @@ When adding new Lume plugins or loaders, modify `_config.ts`.
 
 The 256 Tips series lives in its own repo now: `~/sites/256tips.dev`
 (https://github.com/ildarakhmetov/256tips.dev), live at https://256tips.dev.
-Old `/256tipsdev/*` URLs 301-redirect there via a Cloudflare rule on this
-zone. `assets/img/og/tips/` is kept only for cached social shares — do not
+Both personal domains redirect old `/256tipsdev/*` URLs there. `assets/img/og/tips/` is kept only for cached social shares — do not
 add to it.
 
 The homepage loads the latest three entries from the public index at build
