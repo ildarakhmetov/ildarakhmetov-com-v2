@@ -141,6 +141,10 @@ Actions deployment does not change the domain from the file.
 - Cloudflare Single Redirects on `ildarakhmetov.com` send the apex and www to
   `https://ildar.dev` with the original path and query string. Keep the
   two legacy 256 Tips rules ahead of the general redirect.
+- Browsers may retain the former 301 from ildar.dev to ildarakhmetov.com.
+  For browser navigations without a query, a rule before the general redirect
+  sends an empty `?` to bypass that cache entry. The layout removes it from
+  the address bar and refreshes the clean URL in the browser cache.
 - **Email:** Cloudflare Email Routing forwards `hi@ildar.dev` → Gmail.
   SPF includes `_spf.google.com` (for Gmail send-as); DMARC is `p=none`.
 

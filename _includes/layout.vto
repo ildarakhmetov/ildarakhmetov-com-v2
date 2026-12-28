@@ -14,6 +14,17 @@
   <link rel="preload" href="/assets/fonts/saira-latin-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 
+  <script>
+    // The old domain uses an empty query to bypass a cached ildar.dev → .com 301.
+    // Restore the clean URL and replace that one stale cache entry.
+    if (!location.search && location.href.split('#')[0].endsWith('?')) {
+      const clean = new URL(location.href);
+      clean.search = '';
+      history.replaceState(history.state, '', clean);
+      fetch(clean, {cache: 'reload', redirect: 'manual'}).catch(() => {});
+    }
+  </script>
+
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TXPZSQ7489"></script>
   <script>
